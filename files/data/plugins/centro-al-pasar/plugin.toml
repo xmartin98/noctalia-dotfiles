@@ -1,0 +1,33 @@
+id = "local/centro-al-pasar"
+name = "Centro de control al pasar el ratón"
+version = "1.3.0"
+plugin_api = 51
+
+[[widget]]
+id = "boton"
+entry = "boton.luau"
+
+[[widget]]
+id = "reloj"
+entry = "reloj.luau"
+
+[[widget]]
+id = "audio"
+entry = "audio.luau"
+
+    [widget.actions]
+    right = "volume-mute"
+    scroll_up = "volume-up"
+    scroll_down = "volume-down"
+
+[[widget]]
+id = "reproduccion"
+entry = "reproduccion.luau"
+
+[[widget]]
+id = "notificaciones"
+entry = "notificaciones.luau"
+
+[[widget]]
+id = "tiempo"
+entry = "tiempo.luau"

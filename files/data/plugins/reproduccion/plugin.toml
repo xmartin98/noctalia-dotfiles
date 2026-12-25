@@ -1,0 +1,8 @@
+id = "local/reproduccion"
+name = "Control de reproducción"
+version = "1.0.0"
+plugin_api = 51
+
+[[widget]]
+id = "alternar"
+entry = "alternar.luau"

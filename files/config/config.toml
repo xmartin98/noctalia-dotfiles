@@ -1,0 +1,297 @@
+[accessibility]
+ui_scale = 1.10
+
+[bar.default]
+start = ["workspaces"]
+center = ["clock"]
+end = ["group:reproductor", "tray", "control-center", "notifications", "volume", "session"]
+margin_edge = 0
+margin_ends = 0
+thickness = 32
+padding = 10
+widget_spacing = 10
+radius = 0
+radius_bottom_left = 14
+radius_bottom_right = 14
+concave_edge_corners = true
+background_opacity = 1.0
+compositor_blur = false
+shadow = true
+panel_overlap = 1
+border_width = 0.0
+capsule = true
+capsule_fill = "surface_container"
+capsule_padding = 7.0
+color = "on_surface"
+
+    [[bar.default.capsule_group]]
+    id = "reproductor"
+    members = ["media", "reproducir_pausar"]
+    fill = "surface_container"
+    padding = 8.0
+
+    [[bar.default.capsule_group]]
+    id = "recursos"
+    members = ["cpu", "ram"]
+    fill = "surface_container"
+    padding = 8.0
+
+    [bar.default.monitor."DP-1"]
+    start = ["workspaces", "group:recursos", "weather"]
+
+    [bar.default.monitor."HDMI-A-1"]
+    enabled = false
+
+[dock]
+enabled = true
+position = "bottom"
+active_monitor_only = true
+auto_hide = true
+reserve_space = false
+margin_edge = 12
+concave_edge_corners = false
+icon_size = 34
+background_opacity = 0.88
+border_width = 1.0
+magnification_scale = 1.18
+show_dots = true
+pinned = ["brave-browser", "org.gnome.Nautilus", "kitty"]
+
+[shell]
+lang = "es"
+font_family = "Adwaita Sans"
+corner_radius_scale = 1.15
+clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+launch_apps_as_systemd_services = true
+polkit_agent = true
+settings_show_advanced = true
+
+    [shell.greeter_sync]
+    auto_sync = false
+
+    [shell.panel]
+    transparency_mode = "glass"
+    control_center_placement = "attached"
+    control_center_position = "top_right"
+    open_near_click_control_center = true
+    clipboard_placement = "attached"
+    clipboard_position = "top_right"
+    open_near_click_clipboard = true
+    wallpaper_placement = "floating"
+    session_placement = "floating"
+    session_position = "center"
+
+    [shell.screenshot]
+    copy_to_clipboard = true
+    directory = "~/Pictures/Capturas"
+    pipe_to_command = false
+    save_to_file = true
+
+    [shell.session]
+    show_shortcuts = false
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+[theme]
+mode = "dark"
+source = "community"
+community_palette = "Catppuccin Mocha Mauve-Lavender"
+
+    [theme.templates]
+    builtin_ids = ["btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "alacritty"]
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+transition = ["fade"]
+transition_duration = 550.0
+
+    [wallpaper.default]
+    path = "~/Pictures/Wallpapers extras/silueta-monocromatica.jpg"
+
+[lockscreen]
+wallpaper = ""
+blur_intensity = 0.65
+tint_color = "#111318"
+tint_intensity = 0.48
+transition = ["fade"]
+transition_duration = 320.0
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = ["lock-clock", "lock-date", "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1"]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget.lock-clock]
+    type = "clock"
+    output = "DP-1"
+    cx = 1280.0
+    cy = 532.0
+    box_width = 480.0
+    box_height = 104.0
+    placement_width = 2560.0
+    placement_height = 1440.0
+
+        [lockscreen_widgets.widget.lock-clock.settings]
+        format = "{:%H:%M}"
+        color = "on_surface"
+        background = false
+        center_text = true
+
+    [lockscreen_widgets.widget.lock-date]
+    type = "clock"
+    output = "DP-1"
+    cx = 1280.0
+    cy = 604.0
+    box_width = 560.0
+    box_height = 34.0
+    placement_width = 2560.0
+    placement_height = 1440.0
+
+        [lockscreen_widgets.widget.lock-date.settings]
+        format = "{:%A, %d/%m/%Y}"
+        color = "on_surface_variant"
+        background = false
+        center_text = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    type = "login_box"
+    output = "DP-1"
+    cx = 1280.0
+    cy = 720.0
+    placement_width = 2560.0
+    placement_height = 1440.0
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        layout = "compact"
+        background_opacity = 0.0
+        input_opacity = 0.94
+        input_radius = 8.0
+        center_password_text = true
+        show_keyboard_layout = false
+        show_login_button = true
+        show_media = false
+        show_media_controls = false
+        show_password_reveal = false
+        show_unlock_hint = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    type = "login_box"
+    output = "HDMI-A-1"
+    enabled = false
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        show_media = false
+        show_media_controls = false
+
+[weather]
+enabled = true
+
+[widget.weather]
+type = "weather"
+color = "tertiary"
+show_condition = false
+show_temperature = true
+
+[widget.cpu]
+color = "primary"
+visualization = "none"
+label_min_width = 23.0
+
+[widget.ram]
+color = "secondary"
+visualization = "none"
+
+[widget.clock]
+color = "on_surface"
+format = "{:%H:%M}"
+font_scale = 1.10
+font_weight = 700
+
+    [widget.clock.actions]
+    left = "panel-toggle control-center calendar"
+
+[widget.control-center]
+scale = 1.25
+glyph = "chevron-down"
+
+[widget.launcher]
+glyph = "grid-dots"
+scale = 1.30
+color = "secondary"
+
+[widget.media]
+album_art_only = true
+hide_when_no_media = true
+max_length = 165.0
+title_scroll = "on_hover"
+
+[widget.reproducir_pausar]
+type = "local/reproduccion:alternar"
+color = "secondary"
+
+    [widget.reproducir_pausar.actions]
+    left = "media toggle"
+
+[widget.volume]
+scale = 1.25
+color = "tertiary"
+show_label = false
+
+[widget.notifications]
+scale = 1.25
+
+[widget.tray]
+scale = 1.20
+
+[widget.session]
+scale = 1.25
+color = "secondary"
+
+[widget.workspaces]
+capsule = true
+monitors = ["DP-1", "HDMI-A-1", "*"]
+active_pill_size = 2.45
+pill_scale = 0.82
+show_labels = false
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "surface_container_high"
+focused_output_only = true

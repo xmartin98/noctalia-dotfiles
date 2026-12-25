@@ -1,0 +1,16 @@
+id = "local/temas-carrusel"
+name = "Carrusel de temas"
+version = "1.6.0"
+plugin_api = 52
+
+[[service]]
+id = "control"
+entry = "control.luau"
+
+[[layer]]
+id = "carrusel"
+entry = "carrusel.luau"
+layer = "overlay"
+anchors = ["top", "bottom", "left", "right"]
+keyboard = "none"
+output = "focused"

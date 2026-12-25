@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+wallpapers="$HOME/Pictures/Wallpapers"
+mkdir -p "$wallpapers"
+stage=$(mktemp -d "$wallpapers/.packs.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+
+install_pack() {
+    local name=$1
+    local repository=$2
+    if [[ -d "$wallpapers/$name" ]]; then
+        printf 'Ya disponible: %s\n' "$name"
+        return
+    fi
+    git clone --depth 1 "$repository" "$stage/$name" || return
+    if [[ -z $(find "$stage/$name" -type f -size +1k -iregex '.*\.\(png\|jpe?g\|webp\|jxl\)' -print -quit) ]]; then
+        printf 'No se encontraron imágenes utilizables en %s.\n' "$name" >&2
+        return 1
+    fi
+    mv -T --no-clobber "$stage/$name" "$wallpapers/$name" || return
+    printf 'Disponible en el selector de fondos: %s\n' "$name"
+}
+
+install_alien_clouds() {
+    local repo="$stage/teowelton"
+    local destination="$wallpapers/teowelton-mocha"
+    local installed
+    for installed in "$destination"/alien-clouds.*; do
+        [[ ! -s "$installed" ]] || return 0
+    done
+    git clone --depth 1 --filter=blob:none --no-checkout https://github.com/teowelton/Wallpapers.git "$repo" || return
+    local path
+    path=$(git -C "$repo" ls-tree -r --name-only HEAD | awk '
+        !found && tolower($0) ~ /mocha/ && tolower($0) ~ /alien.*cloud.*\.(png|jpe?g|webp)$/ {
+            print
+            found = 1
+        }
+    ') || return
+    if [[ -z "$path" ]]; then
+        printf 'No se encontró Alien Clouds en la variante Mocha.\n' >&2
+        return 1
+    fi
+    local filename="alien-clouds.${path##*.}"
+    git -C "$repo" show "HEAD:$path" > "$stage/$filename" || return
+    [[ -s "$stage/$filename" ]] || return 1
+    mkdir -p "$destination" || return
+    mv --no-clobber "$stage/$filename" "$destination/$filename" || return
+    printf 'Disponible en el selector de temas: Alien Clouds\n'
+}
+
+status=0
+install_pack Wallppuccin https://github.com/imanubdesigner/wallppuccin.git || status=1
+install_pack 42willow https://github.com/42willow/wallpapers.git || status=1
+install_alien_clouds || status=1
+exit "$status"

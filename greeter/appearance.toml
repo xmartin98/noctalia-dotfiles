@@ -1,0 +1,22 @@
+# Ajustes de apariencia para integrar en /var/lib/noctalia-greeter/greeter.toml.
+# Copia pink-clouds.jpg a la ruta indicada para que el greeter pueda leerlo antes de iniciar sesión.
+
+[appearance]
+scheme = "Catppuccin"
+theme_mode = "dark"
+hide_logo = true
+corner_radius_scale = 1.15
+
+[appearance.wallpaper]
+path = "/var/lib/noctalia-greeter/pink-clouds.jpg"
+fill_mode = "fit"
+blur = 0.0
+tint = 0.25
+
+[clock]
+enabled = true
+position = "above-panel"
+time_format = "{:%H:%M}"
+date_format = "%A, %d/%m/%Y"
+time_font_size = 82
+date_font_size = 18

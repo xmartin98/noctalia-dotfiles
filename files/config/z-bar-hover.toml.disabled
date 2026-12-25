@@ -1,0 +1,26 @@
+# Para volver al comportamiento anterior, renombra este archivo a z-bar-hover.toml.disabled.
+
+[widget.weather]
+peek = true
+peek_delay_ms = 180
+
+[widget.clock]
+tooltip_format = "{:%A, %d/%m/%Y}"
+
+[widget.media]
+album_art_only = false
+peek = true
+peek_delay_ms = 180
+glyph_position = "after"
+
+[widget.volume]
+show_label = true
+peek = true
+peek_delay_ms = 180
+glyph_position = "after"
+
+[widget.tray]
+drawer = false
+peek = true
+peek_delay_ms = 180
+glyph_position = "after"

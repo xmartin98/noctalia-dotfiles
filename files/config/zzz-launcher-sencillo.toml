@@ -1,0 +1,17 @@
+# Renombrar a .disabled recupera el lanzador anterior.
+[shell.launcher]
+layout = "simple"
+categories = false
+compact = true
+show_icons = true
+colorize_icons = false
+show_app_origin_indicator = false
+app_grid = false
+pinned = ["brave-browser", "org.gnome.Nautilus", "kitty"]
+
+[shell.launcher.providers.calculator]
+global = false
+
+[shell.panel]
+launcher_placement = "floating"
+launcher_position = "center"

@@ -1,0 +1,43 @@
+# Renombrar con .disabled restaura estos widgets y conserva la flecha con hover.
+[bar.default.monitor."DP-1"]
+start = ["workspaces", "group:recursos", "tiempo-al-pasar"]
+center = ["reloj-al-pasar"]
+end = ["group:reproductor", "tray", "centro-al-pasar", "notificaciones-al-pasar", "audio-al-pasar", "session"]
+
+[[bar.default.capsule_group]]
+id = "reproductor"
+members = ["media", "reproducir_pausar"]
+fill = "surface_container"
+padding = 8.0
+
+[[bar.default.capsule_group]]
+id = "recursos"
+members = ["cpu", "ram"]
+fill = "surface_container"
+padding = 8.0
+
+[widget.reloj-al-pasar]
+type = "local/centro-al-pasar:reloj"
+color = "on_surface"
+font_scale = 1.10
+
+    [widget.reloj-al-pasar.actions]
+    left = "panel-toggle control-center calendar"
+
+[widget.audio-al-pasar]
+type = "local/centro-al-pasar:audio"
+
+[widget.reproducir_pausar]
+type = "local/centro-al-pasar:reproduccion"
+
+[widget.notificaciones-al-pasar]
+type = "local/centro-al-pasar:notificaciones"
+
+    [widget.notificaciones-al-pasar.actions]
+    left = "panel-toggle control-center notifications"
+
+[widget.tiempo-al-pasar]
+type = "local/centro-al-pasar:tiempo"
+
+    [widget.tiempo-al-pasar.actions]
+    left = "panel-toggle control-center weather"

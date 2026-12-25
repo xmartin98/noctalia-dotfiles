@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Open the Noctalia theme overlay, or apply a theme selected in it."""
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+DATA = Path(os.environ.get("NOCTALIA_DATA_HOME") or os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+CATALOG = DATA / "noctalia/plugins/temas-carrusel/themes.json"
+
+
+def apply(index):
+    themes = [item for item in json.loads(CATALOG.read_text()) if Path(item["image"]).is_file()]
+    if index < 1 or index > len(themes):
+        raise ValueError("Tema desconocido")
+    theme = themes[index - 1]
+    stages = [
+        (["wallpaper-set", theme["image"]], "No se pudo aplicar el fondo"),
+        (["color-scheme-set", theme["source"], theme["palette"]], "No se pudo aplicar la paleta"),
+        (["templates-apply"], "No se pudieron actualizar las aplicaciones"),
+    ]
+    for command, message in stages:
+        result = subprocess.run(["noctalia", "msg", *command], capture_output=True, text=True, timeout=20)
+        if result.returncode != 0:
+            raise RuntimeError(f"{message}: {result.stderr.strip() or result.stdout.strip()}")
+
+
+def main():
+    try:
+        if len(sys.argv) == 3 and sys.argv[1] == "--apply":
+            apply(int(sys.argv[2]))
+            return 0
+        if len(sys.argv) == 2 and sys.argv[1] == "--close":
+            subprocess.run(["hyprctl", "dispatch", 'hl.dsp.submap("reset")'], check=False, timeout=2)
+            return subprocess.run(
+                ["noctalia", "msg", "plugin", "local/temas-carrusel:control", "all", "close"],
+                check=False, timeout=2,
+            ).returncode
+        if len(sys.argv) != 1:
+            raise ValueError("Uso: noctalia-themes [--apply número]")
+        return subprocess.run(
+            ["noctalia", "msg", "plugin", "local/temas-carrusel:control", "all", "toggle"],
+            check=False,
+        ).returncode
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        print(error, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
