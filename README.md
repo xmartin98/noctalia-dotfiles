@@ -2,7 +2,11 @@
 
 New PC, same night shift. My Noctalia setup for CachyOS and Hyprland, with hover panels, a compact launcher, and a theme carousel for when one wallpaper is clearly insufficient.
 
-![Pink clouds over a dark mountain range](files/pictures/Wallpapers/walls-catppuccin-mocha-master/walls-catppuccin-mocha-master/pink-clouds.jpg)
+![Noctalia Control Center in pink over a castle wallpaper](screenshots/castle-control-center.png)
+
+| Ocean theme | Tiled desktop |
+| --- | --- |
+| [![Blue Control Center over a seaside wallpaper](screenshots/ocean-control-center.png)](screenshots/ocean-control-center.png) | [![Hyprland desktop with a music player, terminal, and system monitor](screenshots/tiled-desktop.png)](screenshots/tiled-desktop.png) |
 
 ## What's inside
 
